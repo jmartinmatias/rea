@@ -7,4 +7,5 @@ import { spawnSync } from "node:child_process";
  */
 export const interfaceBuilderCompilerAvailable =
   process.platform === "darwin" &&
-  spawnSync("/usr/bin/xcrun", ["--find", "ibtool"], { stdio: "ignore" }).status === 0;
+  spawnSync("/usr/bin/xcrun", ["--find", "ibtool"], { stdio: "ignore" })
+    .status === 0;

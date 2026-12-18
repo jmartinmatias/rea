@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -7,6 +6,7 @@ import { promisify } from "node:util";
 import { buildBinary } from "plist";
 import { describe, expect, it } from "vitest";
 
+import { interfaceBuilderCompilerAvailable } from "../../fixtures/interfaceBuilderCompiler.js";
 import { analyzeInterfaceBuilderBundle } from "../../../src/artifacts/apple/InterfaceBuilderAnalysis.js";
 import { encodeNibArchiveFixture } from "../../../src/artifacts/apple/NibArchive.fixture.js";
 import { thinMach } from "../../../src/domain/binaryTarget.fixture.js";
@@ -873,7 +873,7 @@ describe("bounded Interface Builder archive decoding", () => {
     );
   });
 
-  it.skipIf(process.platform !== "darwin" || !existsSync("/usr/bin/ibtool"))(
+  it.skipIf(!interfaceBuilderCompilerAvailable)(
     "decodes an Xcode-compiled storyboard NIB and recovers its UI routes",
     async () => {
       const root = await createTestTempDirectory("rea-ib-compiled-test-");
